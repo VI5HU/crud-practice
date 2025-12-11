@@ -1,0 +1,39 @@
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+
+    <body>
+        <h1>All users</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>email</th>
+                    <th>password</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% for(user of result) {%>
+                    <tr>
+                        <td><%= user.id %></td>
+                        <td><%= user.username %></td>
+                        <td><%= user.email %></td>
+                        <td><%= user.password %></td>
+                        <td>
+                            <form method="GET" action="/user/update/<%=user.id%>">
+                                <button type="submit">Change username</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }%>
+            </tbody>
+
+        </table>
+    </body>
+
+</html>
